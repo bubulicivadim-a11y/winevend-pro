@@ -156,28 +156,28 @@
                     <circle cx="517" cy="80" r="4" fill="#c5737a" opacity="0.9"/>
                     <circle cx="517" cy="92" r="4" fill="#8b2030" opacity="0.9"/>
 
-                    <!-- ========== 2. UȘA DE SERVICE (4 piese cu decupaj sertar, conform 3D) ========== -->
-                    <!-- Ușa e formată din 4 panouri care lasă un dreptunghi gol pentru sertar -->
+                    <!-- ========== 2. UȘA DE SERVICE (4 piese pe toată înălțimea corpului, 900×1800 mm) ========== -->
+                    <!-- Ușa acoperă integral fața frigiderului, cu decupaj pentru sertar -->
                     
-                    <!-- Panou ușă — SUS (de la y=170 la y=340, lățimea ușii completa) -->
-                    <rect x="130" y="170" width="460" height="115" rx="2" fill="#6a6a7a" stroke="#7a7a8a" stroke-width="1.2"/>
+                    <!-- Panou ușă — SUS (de la y=155 la y=285 sub panoul branding, integral 675mm cu zona superioară) -->
+                    <rect x="110" y="155" width="500" height="130" rx="2" fill="#6a6a7a" stroke="#7a7a8a" stroke-width="1.2"/>
                     <!-- Linie orizontală demarcație sudură -->
-                    <line x1="135" y1="283" x2="585" y2="283" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
+                    <line x1="115" y1="283" x2="605" y2="283" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
 
-                    <!-- Panou ușă — JOS (de la y=620 la y=740) -->
-                    <rect x="130" y="620" width="460" height="120" rx="2" fill="#6a6a7a" stroke="#7a7a8a" stroke-width="1.2"/>
-                    <line x1="135" y1="622" x2="585" y2="622" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
+                    <!-- Panou ușă — JOS (de la y=620 la y=1020, până la baza frigiderului — 675mm) -->
+                    <rect x="110" y="620" width="500" height="400" rx="2" fill="#6a6a7a" stroke="#7a7a8a" stroke-width="1.2"/>
+                    <line x1="115" y1="622" x2="605" y2="622" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
 
                     <!-- Panou ușă — STÂNGA (lateral, între panourile sus/jos) -->
-                    <rect x="130" y="285" width="115" height="335" rx="1" fill="#6a6a7a" stroke="#7a7a8a" stroke-width="1.2"/>
+                    <rect x="110" y="285" width="135" height="335" rx="1" fill="#6a6a7a" stroke="#7a7a8a" stroke-width="1.2"/>
 
                     <!-- Panou ușă — DREAPTA (lateral, între panourile sus/jos) -->
-                    <rect x="475" y="285" width="115" height="335" rx="1" fill="#6a6a7a" stroke="#7a7a8a" stroke-width="1.2"/>
+                    <rect x="475" y="285" width="135" height="335" rx="1" fill="#6a6a7a" stroke="#7a7a8a" stroke-width="1.2"/>
 
                     <!-- Mâner ușă (pe panoul din dreapta) -->
-                    <rect x="572" y="440" width="8" height="45" rx="3" fill="#aaaabb" stroke="#ccccdd" stroke-width="0.5"/>
+                    <rect x="590" y="440" width="8" height="45" rx="3" fill="#aaaabb" stroke="#ccccdd" stroke-width="0.5"/>
                     <!-- Broasca/zăvor -->
-                    <circle cx="576" cy="428" r="4" fill="none" stroke="#aaaabb" stroke-width="1"/>
+                    <circle cx="594" cy="428" r="4" fill="none" stroke="#aaaabb" stroke-width="1"/>
 
                     <!-- ========== 3. SERTAR DOZARE (vizibil prin decupajul ușii) ========== -->
                     <!-- Decupajul ușii = spațiul 245-475 pe X, 285-620 pe Y -->
@@ -246,11 +246,9 @@
                     <circle cx="450" cy="592" r="3" fill="#e74c3c" opacity="0.7"/>
                     <text x="458" y="595" fill="#8a87a0" font-size="5">IR</text>
 
-                    <!-- ========== 4. PANOU FRONTAL INFERIOR (Zona tehnică) ========== -->
-                    <rect x="115" y="745" width="490" height="190" rx="2" fill="url(#darkPanelGrad)" stroke="#555566" stroke-width="1"/>
-
+                    <!-- ========== 4. GRILE VENTILARE (integrat în partea inferioară a ușii / zonei tehnice) ========== -->
                     <!-- Grile ventilare (5 coloane × 3 rânduri) -->
-                    <g opacity="0.5">
+                    <g opacity="0.55">
                         <rect x="170" y="790" width="55" height="3" rx="1" fill="#555566" stroke="#666677" stroke-width="0.3"/>
                         <rect x="170" y="798" width="55" height="3" rx="1" fill="#555566" stroke="#666677" stroke-width="0.3"/>
                         <rect x="170" y="806" width="55" height="3" rx="1" fill="#555566" stroke="#666677" stroke-width="0.3"/>
@@ -289,20 +287,18 @@
                     <line x1="610" y1="1045" x2="610" y2="1065" stroke="#c9a84c" stroke-width="0.8"/>
                     <text x="325" y="1075" fill="#c9a84c" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">900 mm</text>
 
-                    <line x1="70" y1="45" x2="70" y2="155" stroke="#c9a84c" stroke-width="0.6" stroke-dasharray="3 2"/>
-                    <line x1="62" y1="45" x2="78" y2="45" stroke="#c9a84c" stroke-width="0.6"/>
-                    <line x1="62" y1="155" x2="78" y2="155" stroke="#c9a84c" stroke-width="0.6"/>
-                    <text x="42" y="105" fill="#c9a84c" font-size="9" font-family="JetBrains Mono" text-anchor="middle" transform="rotate(-90,42,105)">200</text>
+                    <line x1="70" y1="40" x2="70" y2="285" stroke="#c9a84c" stroke-width="0.6" stroke-dasharray="3 2"/>
+                    <line x1="62" y1="40" x2="78" y2="40" stroke="#c9a84c" stroke-width="0.6"/>
+                    <line x1="62" y1="285" x2="78" y2="285" stroke="#c9a84c" stroke-width="0.6"/>
+                    <text x="42" y="165" fill="#c9a84c" font-size="9" font-family="JetBrains Mono" text-anchor="middle" transform="rotate(-90,42,165)">675</text>
 
-                    <line x1="70" y1="170" x2="70" y2="740" stroke="#c9a84c" stroke-width="0.6" stroke-dasharray="3 2"/>
-                    <line x1="62" y1="170" x2="78" y2="170" stroke="#c9a84c" stroke-width="0.6"/>
-                    <line x1="62" y1="740" x2="78" y2="740" stroke="#c9a84c" stroke-width="0.6"/>
-                    <text x="42" y="460" fill="#c9a84c" font-size="9" font-family="JetBrains Mono" text-anchor="middle" transform="rotate(-90,42,460)">1000</text>
+                    <line x1="70" y1="285" x2="70" y2="620" stroke="#c9a84c" stroke-width="0.6" stroke-dasharray="3 2"/>
+                    <line x1="62" y1="620" x2="78" y2="620" stroke="#c9a84c" stroke-width="0.6"/>
+                    <text x="42" y="455" fill="#c9a84c" font-size="9" font-family="JetBrains Mono" text-anchor="middle" transform="rotate(-90,42,455)">450</text>
 
-                    <line x1="70" y1="745" x2="70" y2="1020" stroke="#c9a84c" stroke-width="0.6" stroke-dasharray="3 2"/>
-                    <line x1="62" y1="745" x2="78" y2="745" stroke="#c9a84c" stroke-width="0.6"/>
+                    <line x1="70" y1="620" x2="70" y2="1020" stroke="#c9a84c" stroke-width="0.6" stroke-dasharray="3 2"/>
                     <line x1="62" y1="1020" x2="78" y2="1020" stroke="#c9a84c" stroke-width="0.6"/>
-                    <text x="42" y="885" fill="#c9a84c" font-size="9" font-family="JetBrains Mono" text-anchor="middle" transform="rotate(-90,42,885)">340</text>
+                    <text x="42" y="820" fill="#c9a84c" font-size="9" font-family="JetBrains Mono" text-anchor="middle" transform="rotate(-90,42,820)">675</text>
 
                     <!-- ========== ETICHETE ZONE (dreapta) ========== -->
                     <line x1="610" y1="100" x2="650" y2="100" stroke="#c9a84c" stroke-width="0.5" stroke-dasharray="3 2"/>
@@ -344,9 +340,9 @@
                     <text x="220" y="80" fill="#c9a84c" font-size="16" font-family="Georgia, serif" font-style="italic" font-weight="bold">Aproape</text>
                     <text x="220" y="66" fill="rgba(201,168,76,0.6)" font-size="7" font-family="Georgia, serif" letter-spacing="3">WINE</text>
 
-                    <!-- Usa de service (fata, dreapta in sectiune) -->
-                    <rect x="440" y="50" width="5" height="560" fill="#7a7a8a" stroke="#888899" stroke-width="0.8"/>
-                    <text x="455" y="330" fill="#8a87a0" font-size="8" transform="rotate(90,455,330)">UȘĂ SERVICE</text>
+                    <!-- Usa de service (fata, dreapta in sectiune — înălțime completă 1800mm) -->
+                    <rect x="445" y="40" width="5" height="900" fill="#7a7a8a" stroke="#888899" stroke-width="0.8"/>
+                    <text x="462" y="490" fill="#8a87a0" font-size="8" transform="rotate(90,462,490)">UȘĂ SERVICE (1800 mm)</text>
 
                     <!-- Sertar dozare (proiectat in fata) -->
                     <rect x="340" y="155" width="105" height="120" rx="2" fill="#2a2a3a" stroke="#aaaabb" stroke-width="1"/>

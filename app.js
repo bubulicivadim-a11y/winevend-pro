@@ -156,15 +156,16 @@ function buildModel() {
     addPart(parts.cabinet, new THREE.BoxGeometry(W, STEEL_T, D), materials.steel, [0, H, 0], 'Plafon', 'AISI 304');
     
     parts.door.name = 'door';
-    // Ușă formată din 4 piese pentru a lăsa gaura sertarului
-    // Top
-    addPart(parts.door, new THREE.BoxGeometry(W-0.06, 0.215, 0.005), materials.door, [0, 1.2325, D/2], 'Usa service principală', 'Acces intern general');
-    // Bottom
-    addPart(parts.door, new THREE.BoxGeometry(W-0.06, 0.335, 0.005), materials.door, [0, 0.5075, D/2], 'Usa service principală', 'Acces intern general');
-    // Left
-    addPart(parts.door, new THREE.BoxGeometry(0.245, 0.45, 0.005), materials.door, [-0.2975, 0.9, D/2], 'Usa service principală', 'Acces intern general');
-    // Right
-    addPart(parts.door, new THREE.BoxGeometry(0.245, 0.45, 0.005), materials.door, [0.2975, 0.9, D/2], 'Usa service principală', 'Acces intern general');
+    // Ușă pe toată înălțimea și lățimea corpului frigiderului (900 × 1800 mm),
+    // formată din 4 piese în jurul decupajului sertarului de dozare (350 × 450 mm)
+    // Top: Y = 1.125 .. 1.800 (h = 0.675)
+    addPart(parts.door, new THREE.BoxGeometry(W, 0.675, 0.005), materials.door, [0, 1.4625, D/2], 'Usa service principală', 'Panou superior (900 × 675 mm)');
+    // Bottom: Y = 0.000 .. 0.675 (h = 0.675)
+    addPart(parts.door, new THREE.BoxGeometry(W, 0.675, 0.005), materials.door, [0, 0.3375, D/2], 'Usa service principală', 'Panou inferior (900 × 675 mm)');
+    // Left: X = -0.450 .. -0.175 (w = 0.275), Y = 0.675 .. 1.125 (h = 0.45)
+    addPart(parts.door, new THREE.BoxGeometry(0.275, 0.45, 0.005), materials.door, [-0.3125, 0.9, D/2], 'Usa service principală', 'Panou stânga (275 × 450 mm)');
+    // Right: X = 0.175 .. 0.450 (w = 0.275), Y = 0.675 .. 1.125 (h = 0.45)
+    addPart(parts.door, new THREE.BoxGeometry(0.275, 0.45, 0.005), materials.door, [0.3125, 0.9, D/2], 'Usa service principală', 'Panou dreapta (275 × 450 mm)');
 
     parts.screen.name = 'screen';
     addPart(parts.screen, new THREE.BoxGeometry(0.1, 0.04, 0.012), materials.screen, [-0.15, H-0.12, D/2+0.006], 'LCD', 'Display');
@@ -562,16 +563,16 @@ const componentSpecs = {
         camera: [2.5, 1.5, 2.5], target: [0, 0.9, 0]
     },
     door: {
-        icon: '🚪', title: 'Ușă Service (4 panouri)',
+        icon: '🚪', title: 'Ușă Service (înălțime completă)',
         specs: [
-            ['Construcție', '4 panouri cu decupaj sertar'],
+            ['Dimensiune totală', '900 × 1800 mm (full-height)'],
             ['Material', 'AISI 304, grosime 1.5mm'],
-            ['Panou SUS', '840 × 215 mm'],
-            ['Panou JOS', '840 × 335 mm'],
-            ['Panouri laterale', '2× (245 × 450 mm)'],
-            ['Închidere', 'Zăvor + mâner lateral']
+            ['Panou SUS', '900 × 675 mm'],
+            ['Panou JOS', '900 × 675 mm'],
+            ['Panouri laterale', '2× (275 × 450 mm)'],
+            ['Decupaj sertar', '350 × 450 mm']
         ],
-        camera: [0, 0.9, 2], target: [0, 0.9, 0.375]
+        camera: [0, 0.9, 2.6], target: [0, 0.9, 0.375]
     },
     screen: {
         icon: '🖥️', title: 'LCD + Modul ESP32',
