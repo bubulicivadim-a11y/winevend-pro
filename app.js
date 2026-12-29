@@ -157,15 +157,15 @@ function buildModel() {
     
     parts.door.name = 'door';
     // Ușă pe toată înălțimea și lățimea corpului frigiderului (900 × 1800 mm),
-    // formată din 4 piese în jurul decupajului sertarului de dozare (350 × 450 mm)
-    // Top: Y = 1.125 .. 1.800 (h = 0.675)
-    addPart(parts.door, new THREE.BoxGeometry(W, 0.675, 0.005), materials.door, [0, 1.4625, D/2], 'Usa service principală', 'Panou superior (900 × 675 mm)');
-    // Bottom: Y = 0.000 .. 0.675 (h = 0.675)
-    addPart(parts.door, new THREE.BoxGeometry(W, 0.675, 0.005), materials.door, [0, 0.3375, D/2], 'Usa service principală', 'Panou inferior (900 × 675 mm)');
-    // Left: X = -0.450 .. -0.175 (w = 0.275), Y = 0.675 .. 1.125 (h = 0.45)
-    addPart(parts.door, new THREE.BoxGeometry(0.275, 0.45, 0.005), materials.door, [-0.3125, 0.9, D/2], 'Usa service principală', 'Panou stânga (275 × 450 mm)');
-    // Right: X = 0.175 .. 0.450 (w = 0.275), Y = 0.675 .. 1.125 (h = 0.45)
-    addPart(parts.door, new THREE.BoxGeometry(0.275, 0.45, 0.005), materials.door, [0.3125, 0.9, D/2], 'Usa service principală', 'Panou dreapta (275 × 450 mm)');
+    // formată din 4 piese în jurul decupajului sertarului de dozare (350 × 450 mm, cota 900..1350 mm)
+    // Top: Y = 1.350 .. 1.800 (h = 0.450)
+    addPart(parts.door, new THREE.BoxGeometry(W, 0.45, 0.005), materials.door, [0, 1.575, D/2], 'Usa service principală', 'Panou superior (900 × 450 mm)');
+    // Bottom: Y = 0.000 .. 0.900 (h = 0.900)
+    addPart(parts.door, new THREE.BoxGeometry(W, 0.9, 0.005), materials.door, [0, 0.45, D/2], 'Usa service principală', 'Panou inferior (900 × 900 mm)');
+    // Left: X = -0.450 .. -0.175 (w = 0.275), Y = 0.900 .. 1.350 (h = 0.45)
+    addPart(parts.door, new THREE.BoxGeometry(0.275, 0.45, 0.005), materials.door, [-0.3125, 1.125, D/2], 'Usa service principală', 'Panou stânga (275 × 450 mm)');
+    // Right: X = 0.175 .. 0.450 (w = 0.275), Y = 0.900 .. 1.350 (h = 0.45)
+    addPart(parts.door, new THREE.BoxGeometry(0.275, 0.45, 0.005), materials.door, [0.3125, 1.125, D/2], 'Usa service principală', 'Panou dreapta (275 × 450 mm)');
 
     parts.screen.name = 'screen';
     addPart(parts.screen, new THREE.BoxGeometry(0.1, 0.04, 0.012), materials.screen, [-0.15, H-0.12, D/2+0.006], 'LCD', 'Display');
@@ -174,24 +174,24 @@ function buildModel() {
     addPart(parts.insulation, new THREE.BoxGeometry(W-0.01, H-0.01, INSUL), materials.insulation, [0, H/2, -D/2+0.02], 'Izolație PU', '40mm densitate');
 
     parts.nozzles.name = 'nozzles';
-    // Sertar format din 5 piese (o cutie deschisă, prelungită in jos pentru tava)
-    // Înălțimea pereților a crescut la 0.52 (cu 7cm mai jos pentru tava)
-    addPart(parts.nozzles, new THREE.BoxGeometry(0.35, 0.52, 0.005), materials.steelDark, [0, 0.865, D/2-0.1475], 'Sertar Spate', 'Dozare');
-    addPart(parts.nozzles, new THREE.BoxGeometry(0.35, 0.005, 0.15), materials.steelDark, [0, 1.1225, D/2-0.075], 'Sertar Sus', 'Dozare');
-    addPart(parts.nozzles, new THREE.BoxGeometry(0.005, 0.52, 0.15), materials.steelDark, [-0.1725, 0.865, D/2-0.075], 'Sertar Stanga', 'Dozare');
-    addPart(parts.nozzles, new THREE.BoxGeometry(0.005, 0.52, 0.15), materials.steelDark, [0.1725, 0.865, D/2-0.075], 'Sertar Dreapta', 'Dozare');
+    // Sertar format din 5 piese (o cutie deschisă, ridicată la Y=0.90m / ~94cm de la podea)
+    // Înălțimea pereților: 0.52m (Y = 0.830 .. 1.350, cu 7cm sub grilă pentru tava colectoare)
+    addPart(parts.nozzles, new THREE.BoxGeometry(0.35, 0.52, 0.005), materials.steelDark, [0, 1.09, D/2-0.1475], 'Sertar Spate', 'Dozare');
+    addPart(parts.nozzles, new THREE.BoxGeometry(0.35, 0.005, 0.15), materials.steelDark, [0, 1.3475, D/2-0.075], 'Sertar Sus', 'Dozare');
+    addPart(parts.nozzles, new THREE.BoxGeometry(0.005, 0.52, 0.15), materials.steelDark, [-0.1725, 1.09, D/2-0.075], 'Sertar Stanga', 'Dozare');
+    addPart(parts.nozzles, new THREE.BoxGeometry(0.005, 0.52, 0.15), materials.steelDark, [0.1725, 1.09, D/2-0.075], 'Sertar Dreapta', 'Dozare');
     
-    // Recipient acumulare (Tava din plastic/metal închis plasată la bază)
-    addPart(parts.nozzles, new THREE.BoxGeometry(0.34, 0.05, 0.14), materials.pump, [0, 0.63, D/2-0.075], 'Tavă Colectare', 'Recipient acumulare lichid');
+    // Recipient acumulare (Tava din plastic/metal închis plasată sub grilă)
+    addPart(parts.nozzles, new THREE.BoxGeometry(0.34, 0.05, 0.14), materials.pump, [0, 0.855, D/2-0.075], 'Tavă Colectare', 'Recipient acumulare lichid');
 
-    // Grila de scurgere (formată din benzi longitudinale pentru a lăsa lichidul să treacă)
+    // Grila de scurgere (la cota 90 cm față de baza cabinetului / ~94 cm față de podea)
     for(let i=0; i<=6; i++) {
         let zPos = (D/2 - 0.135) + i * 0.02;
-        addPart(parts.nozzles, new THREE.BoxGeometry(0.35, 0.005, 0.008), materials.steel, [0, 0.675, zPos], 'Grila', 'Scurgere picături');
+        addPart(parts.nozzles, new THREE.BoxGeometry(0.35, 0.005, 0.008), materials.steel, [0, 0.9, zPos], 'Grila', 'Scurgere picături (94 cm de la podea)');
     }
 
-    const dozAlb = addPart(parts.nozzles, new THREE.CylinderGeometry(0.005, 0.008, 0.035, 8), materials.nozzle, [-0.1, 1.05, D/2 - 0.08], 'Dozator', 'Alb');
-    const dozRosu = addPart(parts.nozzles, new THREE.CylinderGeometry(0.005, 0.008, 0.035, 8), materials.nozzle, [0.1, 1.05, D/2 - 0.08], 'Dozator', 'Rosu');
+    const dozAlb = addPart(parts.nozzles, new THREE.CylinderGeometry(0.005, 0.008, 0.035, 8), materials.nozzle, [-0.1, 1.275, D/2 - 0.08], 'Dozator', 'Alb');
+    const dozRosu = addPart(parts.nozzles, new THREE.CylinderGeometry(0.005, 0.008, 0.035, 8), materials.nozzle, [0.1, 1.275, D/2 - 0.08], 'Dozator', 'Rosu');
 
     parts.bib.name = 'bib';
     for(let r=0; r<5; r++) {
@@ -567,10 +567,10 @@ const componentSpecs = {
         specs: [
             ['Dimensiune totală', '900 × 1800 mm (full-height)'],
             ['Material', 'AISI 304, grosime 1.5mm'],
-            ['Panou SUS', '900 × 675 mm'],
-            ['Panou JOS', '900 × 675 mm'],
+            ['Panou SUS', '900 × 450 mm'],
+            ['Panou JOS', '900 × 900 mm'],
             ['Panouri laterale', '2× (275 × 450 mm)'],
-            ['Decupaj sertar', '350 × 450 mm']
+            ['Decupaj sertar', '350 × 450 mm (la 94 cm de podea)']
         ],
         camera: [0, 0.9, 2.6], target: [0, 0.9, 0.375]
     },
@@ -592,11 +592,12 @@ const componentSpecs = {
             ['Componente', '5 pereți + tavă + grilă'],
             ['Dozatoare', '2× cilindrice (Alb + Roșu)'],
             ['Dimensiuni', '350 × 520 × 150 mm'],
+            ['Cotă grilă', '900 mm cabinet (~94 cm de podea)'],
             ['Grilă scurgere', '7 bare AISI 304'],
             ['Tavă colectare', '340 × 50 × 140 mm'],
             ['Material', 'AISI 316L (contact alim.)']
         ],
-        camera: [0, 0.9, 1.5], target: [0, 0.87, 0.3]
+        camera: [0, 1.12, 1.5], target: [0, 1.09, 0.3]
     },
     bib: {
         icon: '📦', title: 'Bag-in-Box (Stocare)',
