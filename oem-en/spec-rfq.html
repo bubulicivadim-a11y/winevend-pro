@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WineVend Pro v2.2 — OEM Technical Specification &amp; RFQ (EN)</title>
+    <meta name="description" content="OEM/ODM Technical Specification and Request for Quotation (RFQ) for WineVend Pro commercial refrigerated wine dispensing cabinet.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0c14;
+            --card: #121624;
+            --card-2: #171c2e;
+            --border: rgba(255,255,255,0.08);
+            --border-gold: rgba(201,168,76,0.35);
+            --text: #e9ecf4;
+            --muted: #939ab0;
+            --gold: #c9a84c;
+            --wine: #c5737a;
+            --green: #2ecc71;
+            --blue: #5dade2;
+            --amber: #f39c12;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,12,20,0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            background: linear-gradient(135deg, var(--wine), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-sub { font-size: 0.75rem; color: var(--muted); display: block; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--card-2);
+            color: var(--text);
+            transition: all 0.2s;
+        }
+        .btn:hover { border-color: var(--border-gold); color: var(--gold); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--wine), var(--gold));
+            color: #fff;
+            border: none;
+        }
+        .btn-primary:hover { opacity: 0.92; color: #fff; }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 36px 24px 72px;
+        }
+        .hero {
+            background: linear-gradient(145deg, rgba(197,115,122,0.1), rgba(201,168,76,0.06));
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+        .doc-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.04);
+            color: var(--gold);
+        }
+        .pill-green { color: var(--green); border-color: rgba(46,204,113,0.35); background: rgba(46,204,113,0.1); }
+        .pill-blue { color: var(--blue); border-color: rgba(93,173,226,0.35); background: rgba(93,173,226,0.1); }
+        .hero h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 10px; }
+        .hero p { color: var(--muted); max-width: 820px; font-size: 0.95rem; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 24px;
+        }
+        .kpi {
+            background: rgba(10,12,20,0.65);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .kpi-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .kpi-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+        section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px 28px;
+            margin-bottom: 24px;
+            page-break-inside: avoid;
+        }
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+        }
+        .sec-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; }
+        h3 { font-size: 0.96rem; font-weight: 700; color: var(--gold); margin: 18px 0 10px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+            background: rgba(255,255,255,0.025);
+        }
+        td code, .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--gold);
+        }
+        .tag-oem, .tag-buyer, .tag-opt {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+        .tag-oem { background: rgba(46,204,113,0.16); color: var(--green); border: 1px solid rgba(46,204,113,0.35); }
+        .tag-buyer { background: rgba(93,173,226,0.16); color: var(--blue); border: 1px solid rgba(93,173,226,0.35); }
+        .tag-opt { background: rgba(243,156,18,0.16); color: var(--amber); border: 1px solid rgba(243,156,18,0.35); }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .drawing-box {
+            background: #0d101b;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+        .drawing-box h4 {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .drawing-box svg {
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+        }
+        .note-box {
+            background: rgba(201,168,76,0.08);
+            border-left: 3px solid var(--gold);
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-size: 0.84rem;
+            color: var(--text);
+            margin-top: 16px;
+        }
+        .checklist {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 24px;
+            font-size: 0.86rem;
+        }
+        .checklist li {
+            padding-left: 20px;
+            position: relative;
+            color: var(--text);
+        }
+        .checklist li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .two-col, .checklist { grid-template-columns: 1fr; }
+            .topbar { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media print {
+            body { background: #fff; color: #111; }
+            .topbar, .no-print { display: none !important; }
+            .container { padding: 0; max-width: 100%; }
+            .hero, section, .drawing-box, .kpi {
+                background: #fff !important;
+                color: #111 !important;
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+            }
+            h1, h2, h3, .kpi-val, td code, .mono { color: #111 !important; -webkit-text-fill-color: #111 !important; }
+            .sec-sub, .kpi-lbl, .hero p, th { color: #444 !important; }
+            .tag-oem { color: #145a32 !important; border-color: #145a32 !important; }
+            .tag-buyer { color: #1b4f72 !important; border-color: #1b4f72 !important; }
+            .note-box { background: #f8f6ee !important; border-left-color: #8a6d1d !important; color: #111 !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a href="./index.html" class="brand">
+            <span style="font-size:1.5rem;">🍷</span>
+            <div>
+                <span class="brand-title">WineVend Pro v2.2 — OEM Technical Specification</span>
+                <span class="brand-sub">Commercial Refrigerated Cabinet &amp; Dispensing Bay · Request for Quotation (No Pricing)</span>
+            </div>
+        </a>
+        <div class="actions">
+            <a href="./index.html" class="btn">🧊 Interactive 3D Viewer</a>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save PDF</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO / EXECUTIVE SUMMARY -->
+        <div class="hero">
+            <div class="doc-meta">
+                <span class="pill">DOC REF: WVP-OEM-2026-V2.2</span>
+                <span class="pill pill-green">EU / CE MARKET · 220–240V 50Hz</span>
+                <span class="pill pill-blue">OEM CABINET + COOLING · BUYER INTEGRATES PUMPS &amp; ELECTRONICS</span>
+            </div>
+            <h1>Commercial Refrigerated Cabinet for Bulk Wine Dispensing (Bag-in-Box 15 × 25L)</h1>
+            <p>
+                This engineering document defines the mechanical, thermal, structural, and regulatory requirements for an
+                <strong>OEM/ODM commercial refrigerator manufacturer</strong> to supply a customized upright refrigerated cabinet
+                with an integrated front dispensing recess, heavy-duty shelving, and digital single-zone cooling.
+                The Buyer independently supplies and integrates the peristaltic dispensing pumps, food-grade tubing, nozzles, and ESP32 control electronics.
+            </p>
+            <div class="kpi-grid">
+                <div class="kpi">
+                    <div class="kpi-val">1800 × 900 × 750 mm</div>
+                    <div class="kpi-lbl">Target Outer Cabinet (±40 mm OEM flex)</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val">15 × 25L = 375 L</div>
+                    <div class="kpi-lbl">Payload (~375 kg wine on 5 shelves)</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val">+4°C to +10°C</div>
+                    <div class="kpi-lbl">Single-Zone Forced Air · R290 / R600a</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val">350 × 450 mm</div>
+                    <div class="kpi-lbl">Door Recess Opening @ 940 mm Floor</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. SCOPE OF SUPPLY -->
+        <section>
+            <h2>1. Scope of Supply Matrix (OEM vs. Buyer Integration)</h2>
+            <p class="sec-sub">Clear division of responsibilities between the refrigerator OEM factory and the Buyer.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:24%;">Subsystem</th>
+                        <th style="width:16%;">Responsibility</th>
+                        <th>Engineering Deliverable &amp; Interface Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Insulated Cabinet &amp; Chassis</strong></td>
+                        <td><span class="tag-oem">OEM Supply</span></td>
+                        <td>Lightweight commercial refrigerator monocoque (PCM/VCM pre-painted steel exterior + food-grade HIPS/ABS or embossed aluminum interior + 45–50 mm cyclopentane PU foam on all 6 refrigerated faces). Stainless steel exterior is <em>optional, not mandatory</em>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Full-Height Service Door</strong></td>
+                        <td><span class="tag-oem">OEM Supply</span></td>
+                        <td>Full-height insulated door (<code>900 × 1800 mm</code>) with replaceable magnetic perimeter gasket, 3× heavy-duty hinges, vertical handle, key lock, and factory-finished <code>350 × 450 mm</code> cutout for the dispensing recess.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dispensing Recess &amp; Drip System</strong></td>
+                        <td><span class="tag-oem">OEM Supply</span></td>
+                        <td>AISI 304/316L stainless steel recessed bay (<code>350 × 520 × 150 mm</code>), removable 7-bar stainless drip grille at <code>940 mm</code> from floor, removable drip tray (<code>~2.2 L</code>) with <code>Ø12 mm</code> drain port stub, and <code>2× Ø16 mm</code> nozzle mounting holes in bay ceiling.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Refrigeration System</strong></td>
+                        <td><span class="tag-oem">OEM Supply</span></td>
+                        <td>Complete factory-charged single-zone ventilated cooling system (R290 ≤150g or R600a), digital thermostat (<code>+4°C to +10°C</code>), auto-defrost with condensate evaporation tray, <code>220–240V / 50Hz</code> EU Schuko cord.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5× Heavy-Duty BIB Shelves</strong></td>
+                        <td><span class="tag-oem">OEM Supply</span></td>
+                        <td>5 reinforced shelves (fixed or pull-out), each rated <code>≥100 kg</code> static load (actual load ~80 kg = 3× 25L BIBs per shelf), with perimeter airflow gaps for forced-air circulation.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cutouts &amp; Sealed Conduits</strong></td>
+                        <td><span class="tag-oem">OEM Supply</span></td>
+                        <td>(a) <code>2× Ø25 mm</code> rubber-grommeted sealed pass-through ports between cold chamber, dispensing bay, and lower technical bay; (b) <code>100 × 40 mm</code> LCD cutout + <code>4× Ø5 mm</code> LED holes + <code>Ø12 mm</code> RF hole in upper door header (or flat prep zone).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dispensing Pumps &amp; Fluid Path</strong></td>
+                        <td><span class="tag-buyer">Buyer Installed</span></td>
+                        <td>2× 24V BLDC peristaltic pumps (independent White &amp; Red channels), EC 1935/2004 silicone tubing, BIB cam-lock connectors, and 2× AISI 316L dispensing nozzles. OEM reserves dry space (<code>~300 × 200 × 150 mm</code>) in lower front technical bay.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Control Electronics (HMI/IoT)</strong></td>
+                        <td><span class="tag-buyer">Buyer Installed</span></td>
+                        <td>ESP32 controller (Wi-Fi/BLE), 20×4 character LCD, 433MHz RF operator trigger, 24V 240W DIN-rail PSU. Installed by Buyer using OEM-provided conduits and header cutout.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 2. MECHANICAL & STRUCTURAL SPECIFICATIONS -->
+        <section>
+            <h2>2. Mechanical, Structural &amp; Material Specifications</h2>
+            <p class="sec-sub">Optimized for commercial refrigerator mass-production without unnecessary all-stainless weight penalties.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:28%;">Parameter</th>
+                        <th style="width:32%;">Target Specification</th>
+                        <th>Engineering Notes &amp; OEM Flexibility</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>External Dimensions (H × W × D)</strong></td>
+                        <td><code>1800 × 900 × 750 mm</code> (body)<br><code>1840 mm</code> total height w/ feet</td>
+                        <td>Tolerance of <strong>±40–50 mm</strong> is acceptable if the OEM proposes an existing standard commercial upright chassis to minimize tooling costs.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exterior Cabinet Material</strong></td>
+                        <td>Pre-painted Galvanized Steel (PCM/VCM, <code>0.6–0.8 mm</code>), matte dark anthracite or black</td>
+                        <td><strong>Stainless steel is NOT mandatory</strong> for the cabinet shell. Standard powder-coated or VCM commercial refrigerator panels are preferred for lower weight and cost.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interior Chamber Liner</strong></td>
+                        <td>Food-grade HIPS / ABS or Embossed Aluminum (or AISI 430/304)</td>
+                        <td>Smooth, easy-to-clean, corrosion-resistant against wine acidity and condensation.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Thermal Insulation</strong></td>
+                        <td><code>45–50 mm</code> injected Cyclopentane PU foam (<code>≥40 kg/m³</code>)</td>
+                        <td><strong>All 6 sides of the refrigerated chamber</strong> (rear, left, right, top, insulated door, and thermal floor separating cold zone from lower compressor bay). Acts as structural sandwich monocoque.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Weight Targets</strong></td>
+                        <td>Empty: <code>~95–120 kg</code><br>Full payload: <code>~375 kg</code> (15× 25L BIB)<br>Gross loaded: <code>~475–500 kg</code></td>
+                        <td>Foam-injected sandwich construction eliminates the heavy ~210 kg welded steel cabinet while easily supporting the 375 kg distributed shelf load.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Shelving System</strong></td>
+                        <td>5 shelves × <code>≥100 kg</code> static load rating each</td>
+                        <td>Each shelf holds 3× 25L BIB boxes (box size <code>260 × 160 × 300 mm</code>, ~26 kg each → ~78 kg/shelf). Heavy-duty steel pilaster strips with reinforced brackets required.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Support Feet / Mobility</strong></td>
+                        <td>4× or 6× heavy-duty M12 leveling feet (<code>40 mm</code> height, <code>≥150 kg/foot</code>)</td>
+                        <td>Optional: heavy-duty lockable commercial swivel casters rated ≥550 kg total set.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Service Door Construction</strong></td>
+                        <td>Full-height <code>900 × 1800 mm</code>, 35–45 mm PU insulated</td>
+                        <td>Left-hinged (3× heavy-duty commercial hinges, top/mid/bottom), replaceable magnetic perimeter gasket, vertical stainless handle, integrated key lock. Self-closing mechanism preferred.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dispensing Recess (Door Cutout)</strong></td>
+                        <td>Clear opening: <code>350 W × 450 H mm</code><br>Grate height: <code>900 mm</code> from base (<code>940 mm</code> from floor)</td>
+                        <td>Internal recess <code>350 × 520 × 150 mm</code> in <strong>AISI 304 / 316L stainless steel</strong> (mandatory food-grade / acid-resistant material for wine splashes). Top ceiling pre-drilled with <code>2× Ø16 mm</code> holes (spaced 190 mm apart) for buyer nozzles.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Drip Grille &amp; Collection Tray</strong></td>
+                        <td>7-bar removable AISI 304 grille + <code>340 × 140 × 50 mm</code> tray (~2.2 L)</td>
+                        <td>Positioned cleanly below the <code>940 mm</code> grate line. Includes bottom <code>Ø12 mm</code> drain port stub (barbed or threaded) for optional drain hose routing.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3. REFRIGERATION & ELECTRICAL -->
+        <section>
+            <h2>3. Refrigeration, Thermal &amp; Electrical Engineering</h2>
+            <p class="sec-sub">Single-zone commercial refrigeration engineered for continuous retail operation in EU climates.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:28%;">Parameter</th>
+                        <th style="width:32%;">Requirement</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Temperature Control</strong></td>
+                        <td>Single-zone, <code>+4°C to +10°C</code> (default setpoint <code>+6°C</code>)</td>
+                        <td>Commercial digital thermostat (Carel, Dixell, Eliwell, or OEM equivalent) mounted on upper header or top fascia with visible LED temperature readout.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cooling Architecture</strong></td>
+                        <td>Ventilated (forced-air) evaporator</td>
+                        <td>Ensures uniform temperature across all 5 BIB shelf levels without freezing lower bags. Automatic fan cut-off switch when service door opens is preferred.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Refrigerant</strong></td>
+                        <td><strong>R290</strong> (propane, charge ≤150 g) or <strong>R600a</strong></td>
+                        <td>Must comply with EU F-Gas Regulation and EN 60335-2-89 safety limits for flammable A3 refrigerants.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Climate Class</strong></td>
+                        <td><strong>Climate Class 4</strong> (30°C / 55% RH) minimum</td>
+                        <td>Climate Class 5 (40°C / 40% RH) preferred for summer retail environments in Romania / Eastern Europe.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Defrost &amp; Condensate</strong></td>
+                        <td>Automatic off-cycle / electric defrost + self-evaporating tray</td>
+                        <td>Hot-gas loop or heater evaporation pan in lower compressor compartment — no external plumbing required for normal condensate.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compressor Bay Ventilation</strong></td>
+                        <td>Bottom-mounted technical bay (<code>0–350 mm</code>) with enlarged intake/exhaust louvers</td>
+                        <td>OEM to size louver free-area and condenser airflow to match compressor heat rejection without thermal recirculation. Must remain physically separated from the insulated cold zone.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Electrical Supply</strong></td>
+                        <td><code>220–240V AC, 50 Hz</code>, single-phase</td>
+                        <td>Standard EU Schuko (Type F) power cord (min. 2.0 m length), internal earth bonding, overcurrent protection.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 4. TECHNICAL DRAWINGS -->
+        <section>
+            <h2>4. Dimensional Reference Drawings (Front &amp; Cross-Section)</h2>
+            <p class="sec-sub">All dimensions in millimeters (mm). Interactive 3D &amp; GLTF export available in the <a href="./index.html" style="color:var(--gold);">3D Viewer</a>.</p>
+            <div class="two-col">
+                <div class="drawing-box">
+                    <h4>Front Elevation — Full-Height Door (900 × 1800 mm)</h4>
+                    <svg viewBox="0 0 560 660" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Cabinet & Full-Height Door -->
+                        <rect x="120" y="30" width="270" height="540" rx="4" fill="#2c3140" stroke="#9aa2b1" stroke-width="2"/>
+                        <!-- Upper Header Zone -->
+                        <rect x="130" y="42" width="250" height="58" rx="3" fill="#141824" stroke="#555b69" stroke-width="1"/>
+                        <!-- Buyer LCD Cutout -->
+                        <rect x="148" y="54" width="66" height="28" rx="2" fill="#0d2214" stroke="#2ecc71" stroke-width="1.2"/>
+                        <text x="181" y="72" fill="#2ecc71" font-size="8" font-family="JetBrains Mono" text-anchor="middle">LCD 100×40</text>
+                        <!-- OEM Digital Thermostat -->
+                        <rect x="304" y="56" width="58" height="24" rx="2" fill="#1b1f2e" stroke="#c9a84c" stroke-width="1.2"/>
+                        <text x="333" y="72" fill="#c9a84c" font-size="8" font-family="JetBrains Mono" text-anchor="middle">+6.0°C</text>
+
+                        <!-- Door Hinges (Left) -->
+                        <rect x="114" y="65" width="6" height="24" fill="#c0c5d0"/>
+                        <rect x="114" y="288" width="6" height="24" fill="#c0c5d0"/>
+                        <rect x="114" y="510" width="6" height="24" fill="#c0c5d0"/>
+
+                        <!-- Door Handle + Lock (Right) -->
+                        <rect x="372" y="205" width="7" height="70" rx="3" fill="#c0c5d0"/>
+                        <circle cx="375" cy="188" r="5" fill="none" stroke="#c0c5d0" stroke-width="1.4"/>
+
+                        <!-- Dispensing Recess Opening (350 x 450 mm @ Y=165..300) -->
+                        <rect x="202" y="165" width="105" height="135" rx="2" fill="#181c28" stroke="#c5737a" stroke-width="1.6"/>
+                        <!-- Nozzles (Top of Recess) -->
+                        <rect x="225" y="170" width="10" height="22" rx="2" fill="#d0d4de"/>
+                        <circle cx="230" cy="197" r="3" fill="#f0e68c"/>
+                        <text x="230" y="212" fill="#f0e68c" font-size="7" text-anchor="middle">WHITE</text>
+                        <rect x="274" y="170" width="10" height="22" rx="2" fill="#d0d4de"/>
+                        <circle cx="279" cy="197" r="3" fill="#c5737a"/>
+                        <text x="279" y="212" fill="#c5737a" font-size="7" text-anchor="middle">RED</text>
+                        <!-- Drip Grille at bottom of opening -->
+                        <line x1="206" y1="294" x2="303" y2="294" stroke="#a6abb8" stroke-width="2.5"/>
+                        <!-- Hidden Drip Tray below opening -->
+                        <rect x="205" y="302" width="99" height="18" rx="2" fill="none" stroke="#5dade2" stroke-width="1" stroke-dasharray="3 2"/>
+                        <text x="255" y="314" fill="#5dade2" font-size="7" text-anchor="middle">DRIP TRAY + DRAIN</text>
+
+                        <!-- Adjustable Feet (40 mm) -->
+                        <rect x="145" y="570" width="18" height="14" rx="2" fill="#555b69"/>
+                        <rect x="347" y="570" width="18" height="14" rx="2" fill="#555b69"/>
+                        <!-- Floor Line -->
+                        <line x1="60" y1="584" x2="500" y2="584" stroke="#555b69" stroke-width="1.2"/>
+
+                        <!-- Left Vertical Dimensions (450 / 450 / 900 + 40) -->
+                        <line x1="88" y1="30" x2="88" y2="165" stroke="#c9a84c" stroke-width="1"/>
+                        <text x="78" y="102" fill="#c9a84c" font-size="10" font-family="JetBrains Mono" text-anchor="end">450</text>
+                        <line x1="88" y1="165" x2="88" y2="300" stroke="#c5737a" stroke-width="1"/>
+                        <text x="78" y="236" fill="#c5737a" font-size="10" font-family="JetBrains Mono" text-anchor="end">450</text>
+                        <line x1="88" y1="300" x2="88" y2="570" stroke="#c9a84c" stroke-width="1"/>
+                        <text x="78" y="440" fill="#c9a84c" font-size="10" font-family="JetBrains Mono" text-anchor="end">900</text>
+                        <line x1="80" y1="30" x2="96" y2="30" stroke="#c9a84c" stroke-width="1"/>
+                        <line x1="80" y1="165" x2="96" y2="165" stroke="#c9a84c" stroke-width="1"/>
+                        <line x1="80" y1="300" x2="96" y2="300" stroke="#c9a84c" stroke-width="1"/>
+                        <line x1="80" y1="570" x2="96" y2="570" stroke="#c9a84c" stroke-width="1"/>
+
+                        <!-- Right Total Height + Ergonomic Height -->
+                        <line x1="425" y1="30" x2="425" y2="570" stroke="#c9a84c" stroke-width="1"/>
+                        <line x1="417" y1="30" x2="433" y2="30" stroke="#c9a84c" stroke-width="1"/>
+                        <line x1="417" y1="570" x2="433" y2="570" stroke="#c9a84c" stroke-width="1"/>
+                        <text x="442" y="305" fill="#c9a84c" font-size="11" font-family="JetBrains Mono" transform="rotate(90,442,305)">1800 mm (+40mm feet)</text>
+
+                        <!-- Grate to Floor Callout -->
+                        <line x1="310" y1="296" x2="475" y2="296" stroke="#2ecc71" stroke-width="0.9" stroke-dasharray="3 2"/>
+                        <text x="480" y="294" fill="#2ecc71" font-size="9" font-family="JetBrains Mono">940 mm</text>
+                        <text x="480" y="306" fill="#939ab0" font-size="8">from floor</text>
+
+                        <!-- Bottom Width Dimension -->
+                        <line x1="120" y1="612" x2="390" y2="612" stroke="#c9a84c" stroke-width="1"/>
+                        <line x1="120" y1="604" x2="120" y2="620" stroke="#c9a84c" stroke-width="1"/>
+                        <line x1="390" y1="604" x2="390" y2="620" stroke="#c9a84c" stroke-width="1"/>
+                        <text x="255" y="632" fill="#c9a84c" font-size="11" font-family="JetBrains Mono" text-anchor="middle">900 mm (Bay: 350 mm)</text>
+                    </svg>
+                </div>
+
+                <div class="drawing-box">
+                    <h4>Side Cross-Section — 6-Sided Insulation &amp; Zones (750 mm Depth)</h4>
+                    <svg viewBox="0 0 560 660" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Outer Cabinet Shell -->
+                        <rect x="110" y="30" width="225" height="540" rx="3" fill="#1c2130" stroke="#9aa2b1" stroke-width="2"/>
+                        <!-- 6-Sided PU Foam Insulation (Cold Zone Y=30..465) -->
+                        <rect x="114" y="34" width="217" height="431" fill="none" stroke="#d9c26b" stroke-width="12" opacity="0.55"/>
+                        <text x="222" y="54" fill="#d9c26b" font-size="8" font-family="JetBrains Mono" text-anchor="middle">45–50mm PU FOAM (ALL 6 SIDES)</text>
+
+                        <!-- Full-Height Insulated Door (Right Edge) -->
+                        <rect x="335" y="30" width="14" height="540" rx="2" fill="#454b5c" stroke="#c0c5d0" stroke-width="1.2"/>
+                        <text x="364" y="295" fill="#c0c5d0" font-size="9" font-family="JetBrains Mono" transform="rotate(90,364,295)">FULL-HEIGHT INSULATED DOOR (1800 mm)</text>
+
+                        <!-- 5 Reinforced Shelves + BIBs -->
+                        <g stroke="#9aa2b1" stroke-width="2">
+                            <line x1="126" y1="132" x2="270" y2="132"/>
+                            <line x1="126" y1="205" x2="270" y2="205"/>
+                            <line x1="126" y1="278" x2="270" y2="278"/>
+                            <line x1="126" y1="351" x2="270" y2="351"/>
+                            <line x1="126" y1="424" x2="270" y2="424"/>
+                        </g>
+                        <rect x="136" y="84" width="115" height="44" rx="2" fill="rgba(240,230,140,0.18)" stroke="#f0e68c" stroke-width="0.9"/>
+                        <rect x="136" y="157" width="115" height="44" rx="2" fill="rgba(240,230,140,0.18)" stroke="#f0e68c" stroke-width="0.9"/>
+                        <rect x="136" y="230" width="115" height="44" rx="2" fill="rgba(240,230,140,0.18)" stroke="#f0e68c" stroke-width="0.9"/>
+                        <rect x="136" y="303" width="115" height="44" rx="2" fill="rgba(197,115,122,0.22)" stroke="#c5737a" stroke-width="0.9"/>
+                        <rect x="136" y="376" width="115" height="44" rx="2" fill="rgba(197,115,122,0.22)" stroke="#c5737a" stroke-width="0.9"/>
+                        <text x="193" y="110" fill="#f0e68c" font-size="8" text-anchor="middle">BIB 25L × 3</text>
+                        <text x="193" y="329" fill="#c5737a" font-size="8" text-anchor="middle">5 SHELVES (≥100kg ea.)</text>
+
+                        <!-- Dispensing Recess (150 mm deep) -->
+                        <rect x="285" y="165" width="60" height="155" rx="2" fill="#181c28" stroke="#c5737a" stroke-width="1.5"/>
+                        <text x="315" y="235" fill="#c5737a" font-size="8" text-anchor="middle">BAY</text>
+                        <text x="315" y="247" fill="#939ab0" font-size="7" text-anchor="middle">150mm</text>
+                        <rect x="289" y="298" width="46" height="18" rx="2" fill="#2e3e52" stroke="#5dade2" stroke-width="0.9"/>
+
+                        <!-- Sealed Pass-Through Conduits -->
+                        <rect x="170" y="454" width="14" height="22" fill="#e67e22"/>
+                        <text x="192" y="476" fill="#e67e22" font-size="7" font-family="JetBrains Mono">2× Ø25mm SEALED PORTS</text>
+
+                        <!-- Lower Non-Insulated Technical Bay (350 mm) -->
+                        <rect x="118" y="472" width="210" height="92" rx="2" fill="rgba(255,255,255,0.03)" stroke="#555b69" stroke-width="1"/>
+                        <!-- OEM Compressor -->
+                        <circle cx="165" cy="524" r="24" fill="#1d202b" stroke="#2ecc71" stroke-width="1.4"/>
+                        <text x="165" y="527" fill="#2ecc71" font-size="7" text-anchor="middle">R290/600a</text>
+                        <!-- Buyer Reserved Dry Zone -->
+                        <rect x="225" y="496" width="94" height="58" rx="3" fill="rgba(93,173,226,0.12)" stroke="#5dade2" stroke-width="1.2" stroke-dasharray="4 2"/>
+                        <text x="272" y="520" fill="#5dade2" font-size="7.5" text-anchor="middle">BUYER ZONE</text>
+                        <text x="272" y="532" fill="#939ab0" font-size="6.5" text-anchor="middle">2× Pumps + PSU</text>
+                        <text x="272" y="542" fill="#939ab0" font-size="6.5" text-anchor="middle">+ ESP32</text>
+
+                        <!-- Feet & Floor -->
+                        <rect x="135" y="570" width="18" height="14" rx="2" fill="#555b69"/>
+                        <rect x="295" y="570" width="18" height="14" rx="2" fill="#555b69"/>
+                        <line x1="60" y1="584" x2="500" y2="584" stroke="#555b69" stroke-width="1.2"/>
+
+                        <!-- Zone Callouts -->
+                        <text x="415" y="140" fill="#2ecc71" font-size="9" font-family="JetBrains Mono">COLD CHAMBER</text>
+                        <text x="415" y="154" fill="#939ab0" font-size="8">+4°C to +10°C</text>
+                        <text x="415" y="166" fill="#939ab0" font-size="8">15× 25L BIB = 375L</text>
+
+                        <text x="415" y="512" fill="#f39c12" font-size="9" font-family="JetBrains Mono">TECH BAY (350mm)</text>
+                        <text x="415" y="526" fill="#939ab0" font-size="8">Non-insulated</text>
+                        <text x="415" y="538" fill="#939ab0" font-size="8">Compressor + Buyer</text>
+
+                        <!-- Bottom Depth Dimension -->
+                        <line x1="110" y1="612" x2="335" y2="612" stroke="#c9a84c" stroke-width="1"/>
+                        <line x1="110" y1="604" x2="110" y2="620" stroke="#c9a84c" stroke-width="1"/>
+                        <line x1="335" y1="604" x2="335" y2="620" stroke="#c9a84c" stroke-width="1"/>
+                        <text x="222" y="632" fill="#c9a84c" font-size="11" font-family="JetBrains Mono" text-anchor="middle">750 mm Cabinet Depth</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="note-box">
+                <strong>Standard Chassis Adaptation Welcome:</strong> If your factory produces a standard commercial upright refrigerator (approx. 600–800 L gross volume, near <code>1800 × 900 × 750 mm</code>) that can be customized with the front door cutout, stainless dispensing bay, 5 reinforced 100 kg shelves, and 2× Ø25 mm sealed pass-through ports, please propose your closest standard model alongside the custom build option.
+            </div>
+        </section>
+
+        <!-- 5. REGULATORY & COMPLIANCE -->
+        <section>
+            <h2>5. Regulatory Compliance &amp; Target Market (EU / Romania / Moldova)</h2>
+            <p class="sec-sub">Mandatory certifications and technical documentation required for EU commercial deployment.</p>
+            <ul class="checklist">
+                <li><strong>CE Marking &amp; EU Declaration of Conformity</strong> (Low Voltage Directive 2014/35/EU &amp; EMC 2014/30/EU)</li>
+                <li><strong>EN 60335-2-89</strong> — Safety of commercial refrigerating appliances (including A3 refrigerant R290/R600a rules)</li>
+                <li><strong>EU F-Gas Regulation</strong> — Compliant natural hydrocarbon refrigerant (R290 ≤150 g or R600a)</li>
+                <li><strong>RoHS 2011/65/EU</strong> — Restriction of hazardous substances in electrical/electronic components</li>
+                <li><strong>Regulation (EC) No 1935/2004</strong> — Food-contact material declaration for dispensing bay, drip grille, and drip tray (AISI 304 / 316L)</li>
+                <li><strong>EU Ecodesign / Energy Labeling</strong> (where applicable to commercial refrigerated storage cabinets, EN 16825)</li>
+            </ul>
+        </section>
+
+        <!-- 6. SUPPLIER RFQ QUESTIONNAIRE -->
+        <section>
+            <h2>6. Information Requested from OEM Supplier (RFQ Response Checklist)</h2>
+            <p class="sec-sub">Please include the following details in your technical proposal and quotation (EXW / FOB / CIF EU port):</p>
+            <ul class="checklist">
+                <li>Proposed cabinet model (standard modified chassis vs. custom build) with exact exterior &amp; interior dimensions</li>
+                <li>Compressor brand/model, cooling capacity (W), refrigerant type/charge (g), and estimated daily energy consumption (kWh/24h)</li>
+                <li>Exact material grade &amp; thickness for exterior shell, interior liner, PU foam density, and dispensing bay</li>
+                <li>Confirmed static load rating per shelf (≥100 kg) and leveling feet / caster load rating</li>
+                <li>Prototype / sample lead time, tooling/NRE requirements (if any), and mass-production MOQ &amp; lead time</li>
+                <li>Available EU/CE test reports (EN 60335-2-89, EMC, RoHS, EC 1935/2004)</li>
+                <li>Export packaging dimensions, gross shipping weight, and container loading quantities (20'GP / 40'HQ)</li>
+                <li>Warranty terms (cabinet structure &amp; compressor) and spare parts availability (gaskets, thermostat, fan)</li>
+            </ul>
+        </section>
+
+        <footer class="footer">
+            WineVend Pro v2.2 · OEM Technical Specification Package (English) · No Pricing Estimates Included ·
+            <a href="./index.html" style="color:var(--gold);text-decoration:none;">Return to Interactive 3D Viewer</a>
+        </footer>
+    </main>
+</body>
+</html>

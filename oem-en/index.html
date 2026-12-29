@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WineVend Pro v2.2 — OEM 3D Engineering Viewer (EN)</title>
+    <meta name="description" content="Interactive 3D engineering model and OEM technical specification for WineVend Pro commercial refrigerated wine dispensing cabinet.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .oem-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(46, 204, 113, 0.14);
+            border: 1px solid rgba(46, 204, 113, 0.35);
+            color: #2ecc71;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+        .rfq-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #c5737a, #c9a84c);
+            color: #fff !important;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 8px;
+            transition: transform 0.2s, opacity 0.2s;
+            white-space: nowrap;
+        }
+        .rfq-link-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.92;
+        }
+        .info-panel {
+            width: 340px;
+        }
+        .tabs-header {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+        .tab-btn {
+            font-size: 0.72rem;
+            padding: 7px 4px;
+        }
+        .scope-pill {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .scope-oem {
+            background: rgba(46, 204, 113, 0.18);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.35);
+        }
+        .scope-buyer {
+            background: rgba(52, 152, 219, 0.18);
+            color: #5dade2;
+            border: 1px solid rgba(52, 152, 219, 0.35);
+        }
+        .legend-bar {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.7rem;
+            color: var(--text-muted, #9aa0b4);
+        }
+        @media (max-width: 768px) {
+            .oem-badge { display: none; }
+            .rfq-link-btn span { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+        <p style="color: var(--secondary-color); font-weight: 600;">Loading OEM 3D Engineering Model...</p>
+    </div>
+
+    <canvas id="canvas3d"></canvas>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="brand">
+            <span class="brand-icon">🍷</span>
+            <div>
+                <span class="brand-name">WineVend Pro</span>
+                <span class="brand-sub">OEM Engineering 3D Model · v2.2</span>
+            </div>
+            <span class="oem-badge">OEM RFQ · EN</span>
+        </div>
+        <div class="top-actions">
+            <a href="./spec-rfq.html" class="rfq-link-btn" title="Open Full Technical Specification & RFQ Sheet">📋 <span>Technical Spec / RFQ</span></a>
+            <button class="icon-btn" id="btnTheme" title="Toggle Dark/Light Theme" aria-label="Toggle theme">🌙</button>
+            <button class="icon-btn mobile-menu-btn" id="btnMenu" title="Controls Menu" aria-label="Open controls menu">☰</button>
+        </div>
+    </div>
+
+    <!-- Controls (Sidebar) -->
+    <div class="controls" id="controlsPanel">
+        <div class="ctrl-title">3D Inspection Controls</div>
+
+        <div class="ctrl-group">
+            <span class="ctrl-label">Camera Views</span>
+            <div class="ctrl-btns" id="viewBtns">
+                <button class="ctrl-btn" data-view="front">Front</button>
+                <button class="ctrl-btn" data-view="back">Rear</button>
+                <button class="ctrl-btn" data-view="side">Side</button>
+                <button class="ctrl-btn" data-view="top">Top</button>
+                <button class="ctrl-btn active" data-view="iso">Isometric</button>
+            </div>
+        </div>
+
+        <div class="ctrl-group">
+            <span class="ctrl-label">Assembly Visibility</span>
+            <div class="ctrl-toggle"><input type="checkbox" id="togCabinet" checked><label for="togCabinet">Cabinet Shell &amp; Feet (OEM)</label></div>
+            <div class="ctrl-toggle"><input type="checkbox" id="togInsulation" checked><label for="togInsulation">PU Insulation 6-Sided (OEM)</label></div>
+            <div class="ctrl-toggle"><input type="checkbox" id="togDoor" checked><label for="togDoor">Full-Height Door &amp; Gasket (OEM)</label></div>
+            <div class="ctrl-toggle"><input type="checkbox" id="togNozzles" checked><label for="togNozzles">Dispensing Bay &amp; Tray (OEM)</label></div>
+            <div class="ctrl-toggle"><input type="checkbox" id="togBIB" checked><label for="togBIB">5× Shelves &amp; 15×25L BIB</label></div>
+            <div class="ctrl-toggle"><input type="checkbox" id="togPumps" checked><label for="togPumps">Cooling Unit + Buyer Bay</label></div>
+            <div class="ctrl-toggle"><input type="checkbox" id="togScreen" checked><label for="togScreen">HMI / LCD Cutout Zone</label></div>
+        </div>
+
+        <div class="ctrl-group">
+            <span class="ctrl-label">Render Mode</span>
+            <div class="ctrl-btns" id="modeBtns">
+                <button class="ctrl-btn active" data-mode="solid">Solid</button>
+                <button class="ctrl-btn" data-mode="wireframe">Wireframe</button>
+                <button class="ctrl-btn" data-mode="xray">X-Ray</button>
+            </div>
+        </div>
+
+        <div class="ctrl-group">
+            <div class="ctrl-toggle"><input type="checkbox" id="togRotate"><label for="togRotate">Auto-Rotate</label></div>
+            <div class="ctrl-toggle"><input type="checkbox" id="togExplode"><label for="togExplode">Exploded Assembly View</label></div>
+        </div>
+
+        <div class="ctrl-group">
+            <span class="ctrl-label">🔍 Isolate Subsystem</span>
+            <div class="ctrl-btns ctrl-btns-detail" id="detailBtns">
+                <button class="ctrl-btn detail-btn" data-part="cabinet">Cabinet</button>
+                <button class="ctrl-btn detail-btn" data-part="insulation">Insulation</button>
+                <button class="ctrl-btn detail-btn" data-part="door">Door</button>
+                <button class="ctrl-btn detail-btn" data-part="nozzles">Dispensing Bay</button>
+                <button class="ctrl-btn detail-btn" data-part="bib">Shelves &amp; BIB</button>
+                <button class="ctrl-btn detail-btn" data-part="pumps">Cooling / Tech</button>
+                <button class="ctrl-btn detail-btn" data-part="screen">HMI / Cutout</button>
+            </div>
+            <button class="export-btn export-btn-gold" id="btnResetDetail" style="margin-top:8px;display:none;">⬅ Return to Full Assembly</button>
+        </div>
+
+        <div class="export-group">
+            <button class="export-btn export-btn-green" id="btnExportPNG">📷 Export Current View (PNG)</button>
+            <button class="export-btn export-btn-gold" id="btnExportPlans">📸 Export Multi-View Pack</button>
+            <button class="export-btn export-btn-blue" id="btnExportGLTF">🧊 Export 3D Model (GLTF)</button>
+            <a href="./spec-rfq.html" class="export-btn" style="background:rgba(201,168,76,0.16);border:1px solid rgba(201,168,76,0.4);color:#c9a84c;text-align:center;text-decoration:none;">📄 Open Printable RFQ Spec Sheet</a>
+            <span class="export-hint">All dimensions in mm. No pricing data included.</span>
+        </div>
+    </div>
+
+    <!-- Engineering Info Panel -->
+    <div class="info-panel" id="desktopInfoPanel">
+        <div class="tabs-header">
+            <button class="tab-btn active" data-target="tab1">Cabinet</button>
+            <button class="tab-btn" data-target="tab2">Cooling</button>
+            <button class="tab-btn" data-target="tab3">Load</button>
+            <button class="tab-btn" data-target="tab4">OEM Scope</button>
+        </div>
+
+        <div id="tab1" class="tab-content active">
+            <div class="info-row"><span>Outer Dimensions</span><span>1800 × 900 × 750 mm (±40mm OK)</span></div>
+            <div class="info-row"><span>Cabinet Shell</span><span>PCM/VCM Steel 0.6–0.8mm (or SS)</span></div>
+            <div class="info-row"><span>Interior Liner</span><span>Food-grade HIPS/ABS or Emb. Alu</span></div>
+            <div class="info-row"><span>Insulation</span><span>45–50mm Cyclopentane PU (6-sided)</span></div>
+            <div class="info-row"><span>Service Door</span><span>Full-height 900×1800mm + Gasket</span></div>
+            <div class="info-row"><span>Dispensing Opening</span><span>350 × 450 mm @ 940 mm from floor</span></div>
+            <div class="info-row"><span>Dispensing Bay</span><span>350×520×150mm AISI 304 + Drain</span></div>
+        </div>
+
+        <div id="tab2" class="tab-content">
+            <div class="info-row"><span>Cooling Type</span><span>Single-Zone Ventilated (Forced Air)</span></div>
+            <div class="info-row"><span>Temp. Range</span><span>+4°C to +10°C (Digital Thermostat)</span></div>
+            <div class="info-row"><span>Refrigerant</span><span>R290 (≤150g) or R600a (EU F-Gas)</span></div>
+            <div class="info-row"><span>Climate Class</span><span>Class 4 (30°C / 55% RH) min.</span></div>
+            <div class="info-row"><span>Defrost</span><span>Auto-defrost + Evaporator Tray</span></div>
+            <div class="info-row"><span>Power Supply</span><span>220–240V AC, 50Hz (EU Schuko)</span></div>
+            <div class="info-row"><span>Tech Bay Air</span><span>Enlarged intake &amp; exhaust louvers</span></div>
+        </div>
+
+        <div id="tab3" class="tab-content">
+            <div class="info-row"><span>Storage Capacity</span><span>15 × 25L Bag-in-Box = 375 L</span></div>
+            <div class="info-row"><span>Shelf Layout</span><span>5 Reinforced Shelves (3 BIB/level)</span></div>
+            <div class="info-row"><span>Liquid Weight</span><span>~375 kg (~80 kg per shelf)</span></div>
+            <div class="info-row"><span>Shelf Rating</span><span>≥ 100 kg static load / shelf</span></div>
+            <div class="info-row"><span>Est. Empty Weight</span><span>~95–120 kg (PU monocoque)</span></div>
+            <div class="info-row"><span>Total Loaded Wt.</span><span>~475–500 kg max</span></div>
+            <div class="info-row"><span>Leveling Feet</span><span>4–6× M12 Heavy-Duty (≥150kg ea.)</span></div>
+        </div>
+
+        <div id="tab4" class="tab-content">
+            <div class="info-row"><span>Refrigerator &amp; Cooling</span><span class="scope-pill scope-oem">OEM Supply</span></div>
+            <div class="info-row"><span>Door Cutout + SS Bay</span><span class="scope-pill scope-oem">OEM Supply</span></div>
+            <div class="info-row"><span>5× Heavy-Duty Shelves</span><span class="scope-pill scope-oem">OEM Supply</span></div>
+            <div class="info-row"><span>2× Ø25mm Sealed Ports</span><span class="scope-pill scope-oem">OEM Supply</span></div>
+            <div class="info-row"><span>2× Peristaltic Pumps</span><span class="scope-pill scope-buyer">Buyer Installed</span></div>
+            <div class="info-row"><span>ESP32, LCD &amp; RF 433</span><span class="scope-pill scope-buyer">Buyer Installed</span></div>
+            <div class="info-row"><span>Compliance</span><span>CE, EN 60335-2-89, EC 1935/2004</span></div>
+        </div>
+
+        <div class="legend-bar">
+            <span><span class="scope-pill scope-oem">OEM</span> Cabinet, Cooling, Bay, Shelves</span>
+            <span><span class="scope-pill scope-buyer">Buyer</span> Pumps, Tubing, Electronics</span>
+        </div>
+    </div>
+
+    <!-- Mobile Button -->
+    <button class="mobile-specs-trigger" id="btnMobileSpecs">ℹ️ Technical Specs</button>
+
+    <!-- Mobile Modal -->
+    <div id="mobileSpecsOverlay">
+        <div class="mobile-modal" id="mobileModalContent">
+            <div style="text-align:center; padding-top:20px;">
+                <button class="ctrl-btn" style="width:100%" id="btnCloseMobileSpecs">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip">
+        <h4></h4>
+        <p></p>
+    </div>
+
+    <!-- Component Detail Card -->
+    <div class="component-card" id="componentCard">
+        <div class="component-card-header">
+            <span class="component-card-icon" id="compIcon"></span>
+            <h3 id="compTitle">Subsystem</h3>
+        </div>
+        <div class="component-card-body" id="compBody"></div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="instructions">
+        <kbd>Left Drag</kbd> Orbit<br>
+        <kbd>Scroll</kbd> Zoom<br>
+        <kbd>Right Drag</kbd> Pan<br>
+        <kbd>Hover / Tap</kbd> Part Info
+    </div>
+
+    <!-- Local Three.js Vendor Dependencies -->
+    <script src="../vendor/three/three.min.js"></script>
+    <script src="../vendor/three/OrbitControls.js"></script>
+    <script src="../vendor/three/GLTFExporter.js"></script>
+    <script src="./app-oem.js"></script>
+</body>
+</html>
